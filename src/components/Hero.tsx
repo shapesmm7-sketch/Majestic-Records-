@@ -35,7 +35,7 @@ export function Hero({ onBookClick }: HeroProps) {
             </p>
 
             <h1 className="font-display font-semibold text-white tracking-tight leading-[1.08] text-[clamp(2.35rem,4.6vw,4.15rem)]">
-              Studio sound built for artists, brands, and radio.
+              Majestic Records studio for artists, businesses, brands, and radios.
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
