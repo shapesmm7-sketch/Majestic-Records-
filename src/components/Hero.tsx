@@ -26,14 +26,6 @@ export function Hero({ onBookClick }: HeroProps) {
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-24 pb-16 lg:py-24">
           <div className="max-w-2xl">
-            <p className="text-sm text-[#F0B34F] font-medium mb-4 tracking-wide">
-              {STUDIO_INFO.shortLocation}
-              <span className="mx-2 text-white/50" aria-hidden="true">
-                ·
-              </span>
-              <span className="text-white/90">{STUDIO_INFO.landmark}</span>
-            </p>
-
             <h1 className="font-display font-semibold text-white tracking-tight leading-[1.08] text-[clamp(2.35rem,4.6vw,4.15rem)]">
               Majestic Records studio for artists, businesses, brands, and radios.
             </h1>
@@ -41,7 +33,7 @@ export function Hero({ onBookClick }: HeroProps) {
             <p className="mt-6 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
               Full-service song recording, songwriting, mixing and mastering, business and company
               adverts, radio adverts, jingles, DJ drops, music and keyboard lessons, vocal
-              training, and instrumentals for sale in Kabwohe.
+              training, and instrumentals for sale.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">

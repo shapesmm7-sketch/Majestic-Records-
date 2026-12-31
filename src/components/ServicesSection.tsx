@@ -30,6 +30,11 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#141417]">
               Everything your music, advert, or voice needs in one room.
             </h2>
+            <p className="mt-3.5 text-base text-[#575650] leading-relaxed">
+              Since 2016, we have recorded over{' '}
+              <span className="font-semibold text-[#141417] tabular-nums">10,000+</span> songs for
+              artists, choirs, schools, parties, and more.
+            </p>
           </div>
 
           <div

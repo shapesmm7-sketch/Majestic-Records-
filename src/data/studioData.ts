@@ -15,11 +15,14 @@ export interface ContactLine {
 
 export const STUDIO_INFO = {
   name: 'Majestic Records',
-  shortLocation: 'Kabwohe Town, Sheema District',
-  landmark: 'Behind Petrocity',
-  fullAddress: 'Kabwohe Town, Sheema District, behind Petrocity, Uganda',
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Petrocity+Kabwohe+Sheema+District+Uganda',
+  mainAddress: 'Naluvule, Nansana, Kampala, Uganda',
+  mainMapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Naluvule+Nansana+Kampala+Uganda',
+  branchShort: 'Kabwohe Town, Sheema Municipality',
+  branchLandmark: 'Behind Petrocity',
+  branchAddress: 'Kabwohe Town, Sheema Municipality, behind Petrocity',
+  branchMapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Petrocity+Kabwohe+Sheema+Uganda',
   hours: 'Mon – Sat · 8:30 AM – 8:00 PM (Sun by appointment)',
   contacts: [
     {
@@ -78,8 +81,8 @@ export const STUDIO_SERVICES: StudioService[] = [
     categoryLabel: 'Recording & Mixing',
     turnaround: 'Same-day booth',
     description:
-      'Clean, noise-free vocal and live instrument tracking in an acoustically treated booth, guided by an experienced producer to bring out your strongest take.',
-    deliverables: 'Lead vocals, harmonies, ad-libs, raw stems',
+      'We record solo artists, groups, and choirs in a quiet vocal booth with producer guidance so your voice sounds clear and strong.',
+    deliverables: 'Lead vocals, backup harmonies & final track',
   },
   {
     index: '02',
@@ -89,8 +92,8 @@ export const STUDIO_SERVICES: StudioService[] = [
     categoryLabel: 'Recording & Mixing',
     turnaround: '2–4 days',
     description:
-      'Balanced EQ, warm compression, vocal tuning, spatial depth, and loudness mastering ready for FM radio, club sound systems, YouTube, and streaming platforms.',
-    deliverables: 'WAV master, MP3 320kbps, performance track',
+      'We balance your beat and vocals, clean up noise, and master your song so it plays loudly and clearly on radio, clubs, YouTube, and phones.',
+    deliverables: 'Final WAV & MP3 song + performance track',
   },
   {
     index: '03',
@@ -100,8 +103,8 @@ export const STUDIO_SERVICES: StudioService[] = [
     categoryLabel: 'Recording & Mixing',
     turnaround: 'Collaborative',
     description:
-      'Co-writing hooks, verses, Runyankore, Luganda, or English lyrics, and structuring melodies so every song flows naturally from intro to chorus.',
-    deliverables: 'Lyrics sheet, melody guide, verse-chorus structure',
+      'We help you write catchy hooks, verses, and melodies in English, Luganda, or Runyankore and organize your full song from start to finish.',
+    deliverables: 'Written lyrics & full song melody guide',
   },
   {
     index: '04',
@@ -111,8 +114,8 @@ export const STUDIO_SERVICES: StudioService[] = [
     categoryLabel: 'Adverts & Radio',
     turnaround: '24–48 hours',
     description:
-      'Persuasive audio adverts tailored for shops, supermarkets, salons, pharmacies, clinics, restaurants, and local enterprises—ready for FM radio, street speakers, and WhatsApp promos.',
-    deliverables: '30s & 60s cuts, Runyankore/Luganda/English voice-over',
+      'We record clear adverts for shops, supermarkets, salons, clinics, restaurants, and small businesses to play on radio, loudspeakers, or WhatsApp.',
+    deliverables: '30s & 60s business adverts in local languages',
   },
   {
     index: '05',
@@ -122,8 +125,8 @@ export const STUDIO_SERVICES: StudioService[] = [
     categoryLabel: 'Adverts & Radio',
     turnaround: '24–48 hours',
     description:
-      'Polished corporate and institutional commercial campaigns for companies, SACCOs, NGOs, schools, and multi-branch brands with custom music beds and clear brand messaging.',
-    deliverables: 'Campaign master, radio & video audio mixes, script polish',
+      'We produce professional company adverts for brands, SACCOs, NGOs, schools, and organizations—complete with voice-over, music, and sound effects.',
+    deliverables: 'Company advert audio for radio, TV & social media',
   },
   {
     index: '06',
@@ -133,8 +136,8 @@ export const STUDIO_SERVICES: StudioService[] = [
     categoryLabel: 'Adverts & Radio',
     turnaround: '24–48 hours',
     description:
-      'Crisp commercial voice-overs for events, churches, community announcements, rallies, and promotional campaigns in Western Uganda with sound effects.',
-    deliverables: '30s & 60s cuts, broadcast-ready audio',
+      'We record all types of adverts for businesses, companies, radios, churches, events, and street promotions—delivered fast with clear voices and music.',
+    deliverables: 'Voice-over, background music & ready-to-play audio',
   },
   {
     index: '07',
@@ -144,85 +147,96 @@ export const STUDIO_SERVICES: StudioService[] = [
     categoryLabel: 'Adverts & Radio',
     turnaround: '24 hours',
     description:
-      'Loud, intelligible radio spots engineered specifically to cut through FM broadcast compression without harshness or distortion.',
-    deliverables: 'FM-ready master, script polish, multi-language takes',
+      'We make clear, attention-grabbing radio adverts mixed specifically to sound loud and sharp on FM radio stations.',
+    deliverables: 'FM radio-ready advert audio',
   },
   {
     index: '08',
+    id: 'advert-script-writing',
+    title: 'Script Writing for Adverts',
+    category: 'broadcast',
+    categoryLabel: 'Adverts & Radio',
+    turnaround: 'Same day',
+    description:
+      'We write clear, catchy advert scripts for your business, company, product, or radio campaign in English, Luganda, or Runyankore before recording.',
+    deliverables: 'Written 30s & 60s advert scripts',
+  },
+  {
+    index: '09',
     id: 'jingles-sweepers',
     title: 'Jingles & Sweepers',
     category: 'broadcast',
     categoryLabel: 'Adverts & Radio',
     turnaround: '1–3 days',
     description:
-      'Memorable sung station jingles, show openers, transitions, and voice sweepers that give radio presenters, podcasts, and businesses an unmistakable signature.',
-    deliverables: 'Sung hooks, dry voice, wet FX mix',
+      'We sing and produce short station jingles, show intros, and voice sweepers that make your radio show, podcast, or business easy to remember.',
+    deliverables: 'Sung jingle, dry voice & full FX mix',
   },
   {
-    index: '09',
+    index: '10',
     id: 'dj-drops',
     title: 'DJ Drops',
     category: 'broadcast',
     categoryLabel: 'Adverts & Radio',
     turnaround: 'Same day',
     description:
-      'Punchy, high-energy vocal tags, stutter edits, sirens, and custom producer/DJ shout-outs built to stand out on mixtapes, events, and live sets.',
-    deliverables: 'Dry & processed drops, pack of 3–10 tags',
+      'We record bold DJ shout-outs, voice tags, and sound effects so DJs and presenters stand out in clubs, mixes, and live shows.',
+    deliverables: 'Custom DJ drops (dry & with effects)',
   },
   {
-    index: '10',
+    index: '11',
     id: 'instrumentals-sale',
     title: 'Instrumentals for Sale',
     category: 'instrumentals',
     categoryLabel: 'Instrumentals',
     turnaround: 'Ready now',
     description:
-      'Original ready-to-record beats and custom productions across Afrobeat, Ugandan pop, Dancehall, Gospel, Hip-Hop, and Acoustic ballads.',
-    deliverables: 'MP3 lease, WAV master, tracked-out stems',
+      'We sell ready-made beats and create custom instrumentals in Afrobeat, Ugandan Pop, Dancehall, Gospel, Hip-Hop, and Acoustic styles.',
+    deliverables: 'Ready MP3/WAV beat or custom instrumental',
   },
   {
-    index: '11',
+    index: '12',
     id: 'music-lessons',
     title: 'Music Lessons',
     category: 'lessons',
     categoryLabel: 'Lessons',
     turnaround: 'Weekly schedule',
     description:
-      'Practical foundations in rhythm, chord progressions, ear training, timing, and song structure tailored for beginners and growing performers.',
-    deliverables: 'One-on-one coaching, guided practice drills',
+      'We teach beginners and growing musicians rhythm, timing, chords, and how music works in easy, step-by-step studio sessions.',
+    deliverables: 'One-on-one or small group lessons',
   },
   {
-    index: '12',
+    index: '13',
     id: 'keyboard-lessons',
     title: 'Keyboard Lessons',
     category: 'lessons',
     categoryLabel: 'Lessons',
     turnaround: 'Weekly schedule',
     description:
-      'Hands-on keyboard training covering scales, inversions, gospel chords, live band accompaniment, worship flow, and melody playing.',
-    deliverables: 'Weighted-key studio practice, chord charts',
+      'We teach you how to play keyboard from scratch—chords, scales, gospel and worship songs, and live band playing right on studio keyboards.',
+    deliverables: 'Hands-on keyboard practice & chord guides',
   },
   {
-    index: '13',
+    index: '14',
     id: 'vocal-training',
     title: 'Vocal Training & Practice',
     category: 'lessons',
     categoryLabel: 'Lessons',
     turnaround: 'Drop-in or weekly',
     description:
-      'Breath control, pitch accuracy, microphone technique, warm-ups, harmony practice, and stage confidence coached right inside the studio.',
-    deliverables: 'Vocal exercises, mic coaching, recorded feedback',
+      'We train singers on breathing, staying on key, harmonies, and using a studio microphone with confidence.',
+    deliverables: 'Vocal warm-ups, mic training & practice',
   },
   {
-    index: '14',
+    index: '15',
     id: 'other-audio',
     title: 'Additional Audio Services',
     category: 'recording',
     categoryLabel: 'Recording & Mixing',
     turnaround: 'Custom scope',
     description:
-      'Choir and acoustic demos, audio restoration, speech editing, background music scoring, wedding intros, caller ringback tunes, and custom audio requests.',
-    deliverables: 'Tailored to project brief',
+      'We handle choir recordings, speech editing, background music for videos, wedding intros, caller tunes, and any other audio recording work.',
+    deliverables: 'Custom audio work made to order',
   },
 ];
 
@@ -240,6 +254,38 @@ export const LESSON_PILLARS = [
     detail: 'Rhythm, song timing, ear training, and writing exercises tailored to solo artists, choirs, and beginners.',
   },
 ];
+
+export const EVENT_OCCASIONS: string[] = [
+  'Wedding Parties',
+  'Birthday Parties',
+  'Introductions',
+  'Giveaways',
+  'Thanksgivings',
+  'Corporate Events',
+  'Club Performances',
+  'Shows & Concerts',
+];
+
+export const FEATURED_ARTISTS: string[] = [
+  'Tabs Mrman',
+  'Viv Bruvic',
+  'Big Brother',
+  'Abby Man',
+  'Kpause',
+  'Son of Abraham',
+  'Jay T',
+];
+
+export const FOUNDER_PROFILE = {
+  roleLabel: 'Founder & Director',
+  fullName: 'Tumusiime Aggrey',
+  knownAs: 'Tabs Mrman',
+  organizations: 'Majestic Records & Majestic Music Entertainment',
+  disciplines: 'Singer, Producer, Voice-Over Artist & Songwriter',
+  experience: '13+ Years Experience',
+  summary:
+    'Tumusiime Aggrey, commonly known as Tabs Mrman, is the Founder and Director of Majestic Records and Majestic Music Entertainment. As a singer, producer, voice-over artist, and songwriter with over 13 years of experience, he leads studio production, talent development, and commercial voice work.',
+};
 
 export function buildWhatsAppUrl(phoneDigits: string, message: string): string {
   return `https://wa.me/${phoneDigits}?text=${encodeURIComponent(message)}`;

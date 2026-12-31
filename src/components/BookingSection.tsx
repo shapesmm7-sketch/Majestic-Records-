@@ -5,6 +5,7 @@ import { STUDIO_INFO, STUDIO_SERVICES, buildWhatsAppUrl } from '../data/studioDa
 interface BookingSectionProps {
   selectedService: string;
   onServiceChange: (service: string) => void;
+  presetNote?: string;
 }
 
 interface SavedInquiry {
@@ -21,11 +22,21 @@ interface SavedInquiry {
 
 const STORAGE_KEY = 'majestic_records_inquiries_v1';
 
-export function BookingSection({ selectedService, onServiceChange }: BookingSectionProps) {
+export function BookingSection({
+  selectedService,
+  onServiceChange,
+  presetNote,
+}: BookingSectionProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [preferredDay, setPreferredDay] = useState('');
   const [notes, setNotes] = useState('');
+
+  useEffect(() => {
+    if (presetNote) {
+      setNotes(presetNote);
+    }
+  }, [presetNote]);
   const [error, setError] = useState<string | null>(null);
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
   const [savedInquiries, setSavedInquiries] = useState<SavedInquiry[]>([]);
@@ -44,12 +55,12 @@ export function BookingSection({ selectedService, onServiceChange }: BookingSect
     }
   }, []);
 
-  const primaryProducerLine = STUDIO_INFO.contacts[0];
+  const bookingProducerLine = STUDIO_INFO.contacts[1];
 
   const serviceValue = selectedService || STUDIO_SERVICES[0].title;
 
   const formattedMessage = [
-    `Hello Majestic Records (Kabwohe),`,
+    `Hello Majestic Records,`,
     ``,
     `My name is ${name.trim() || '[Your Name]'}.`,
     `Service needed: ${serviceValue}`,
@@ -75,7 +86,7 @@ export function BookingSection({ selectedService, onServiceChange }: BookingSect
       return;
     }
 
-    const waUrl = buildWhatsAppUrl(primaryProducerLine.whatsappNumber, formattedMessage);
+    const waUrl = buildWhatsAppUrl(bookingProducerLine.whatsappNumber, formattedMessage);
     setSubmittedUrl(waUrl);
 
     const newRecord: SavedInquiry = {
@@ -84,13 +95,13 @@ export function BookingSection({ selectedService, onServiceChange }: BookingSect
       phone: phone.trim(),
       service: serviceValue,
       preferredDay: preferredDay || 'Flexible schedule',
-      lineLabel: primaryProducerLine.label,
+      lineLabel: bookingProducerLine.label,
       createdAt: new Date().toLocaleDateString('en-UG', {
         month: 'short',
         day: 'numeric',
       }),
       message: formattedMessage,
-      whatsappNumber: primaryProducerLine.whatsappNumber,
+      whatsappNumber: bookingProducerLine.whatsappNumber,
     };
 
     const updated = [newRecord, ...savedInquiries].slice(0, 4);
@@ -100,6 +111,14 @@ export function BookingSection({ selectedService, onServiceChange }: BookingSect
     } catch {
       // ignore storage write errors
     }
+
+    const link = document.createElement('a');
+    link.href = waUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   const clearInquiries = () => {
@@ -236,6 +255,12 @@ export function BookingSection({ selectedService, onServiceChange }: BookingSect
                         {service.title}
                       </option>
                     ))}
+                    <option value="Talent Support (Free Music Production)">
+                      Talent Support (Free Music Production)
+                    </option>
+                    <option value="Live Event & Occasion Performance">
+                      Live Event & Occasion Performance
+                    </option>
                   </select>
                 </div>
 

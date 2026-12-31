@@ -60,7 +60,7 @@ export function LessonsSection({ onBookLesson }: LessonsSectionProps) {
               <div className="text-xs text-[#575650]">
                 Individual or small-group slots
                 <span className="mx-2" aria-hidden="true">·</span>
-                Flexible Kabwohe schedule
+                Flexible studio schedule
               </div>
               <button
                 type="button"
