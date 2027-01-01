@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArtistsEventsSection } from './components/ArtistsEventsSection';
 import { BookingSection } from './components/BookingSection';
 import { Hero } from './components/Hero';
@@ -12,6 +12,21 @@ import { STUDIO_SERVICES } from './data/studioData';
 export default function App() {
   const [selectedService, setSelectedService] = useState<string>(STUDIO_SERVICES[0].title);
   const [presetNote, setPresetNote] = useState<string>('');
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.location.protocol.startsWith('http')) {
+      return;
+    }
+    const currentUrl = `${window.location.origin}${window.location.pathname}`;
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = currentUrl;
+    }
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.content = currentUrl;
+    }
+  }, []);
 
   const scrollToBooking = (serviceTitle?: string, noteText?: string) => {
     if (serviceTitle) {
